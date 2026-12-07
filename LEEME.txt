@@ -1,0 +1,80 @@
+HONG KONG 98: EL AÑO QUE NO EXISTIÓ  -  Sega Master System  -  V1.0
+Una secuela apócrifa de Hong Kong 97.
+Historia, guion, dirección y planificación: Tony C. Ware
+© 2026 Tony C. Ware
+=============================================================
+
+ROM: hk98_v1.0.sms (256 KB, mapper Sega, cabecera "TMR SEGA" con suma de control válida).
+Probada en el emulador de pruebas incluido (NTSC y PAL). Funciona en Kega Fusion,
+Emulicious, MEKA, Genesis Plus GX o un flashcart (Master Everdrive).
+
+JUEGO COMPLETO (V1.0)
+  Título propio (logotipo dibujado para Master System, 98 de neón animado),
+  historia, CINCO FASES con sus jefes y final.
+   F1 Calle de los Mil Anuncios ... jefe ANUNCIO MECÁNICO (brazos, cupones, núcleo)
+   F2 Metro de los Desaparecidos .. jefe TREN CON BOCA (ruedas, escupitajos, boca abierta)
+   F3 Gran Centro Comercial ....... jefe CAJA REGISTRADORA (lluvia de monedas, cajón)
+   F4 Televisión Nacional ......... jefe PRESENTADOR ETERNO (titulares a dos alturas)
+   F5 Transmisor Final ............ jefe CARTA DE AJUSTE (4 nodos cromáticos, luego el ojo)
+  Final: amanecer de 1998 con fuegos artificiales, Wong vuelve a casa, la tele dice
+  1 de enero de 1997... y primer plano anime de Wong flipando. Marcha original.
+
+  Enemigos: televisor hostil, mascota publicitaria (CH2), televisor fantasma (CH3),
+  inspector del metro (bloquea de frente: dispárale por detrás o cuando se gira),
+  robot de mantenimiento (invoca televisores si no lo neutralizas), presentador
+  portátil (titulares), antena parásita (su pulso te cambia de canal).
+
+  Tres canales: CH1 normal, CH2 publicidad (plataformas de anuncio), CH3 interferencia
+  (la estática y las vitrinas se atraviesan). Cambiar nunca mata.
+  Tres relés por fase abren la puerta del transmisor. Los relés apagados llevan una
+  flecha encima; al tocar la puerta cerrada sale "FALTAN n RELÉS".
+
+CONTROLES
+  Cruceta      mover / abajo: agacharse
+  Arriba       activar relé            Arriba + 1: disparo hacia arriba
+  Botón 1      disparo (mantener = ráfaga)
+  Botón 2      salto (más alto si se mantiene)
+  Abajo+1+2    cambiar de canal CH1 -> CH2 -> CH3
+  PAUSE        pausa
+  Título: izquierda/derecha = NORMAL / DIFÍCIL / PESADILLA
+
+TRUCOS (en el título)
+  ABAJO, ABAJO, 1          modo invencible
+  ARRIBA x3                selector de fase ("EMPEZAR EN FASE n");
+                           cada ARRIBA de más avanza la fase
+
+SONIDO
+  Sin percusión de ruido. El canal de ruido solo suena en las explosiones
+  (golpe corto y bajo).
+
+CONSTRUIR
+  sh build.sh       (Python 3 con Pillow)
+   tools/make_assets.py   recursos comunes y las 5 fases (un banco de 16 KB por fase)
+   tools/levels.py        diseño de las cinco fases y sus arenas
+   tools/levelkit.py      primitivas de nivel y formato del banco
+   tools/reach_check.py   comprobador de softlocks y de canales obligatorios
+                          (ancho real de Wong; se ejecuta en cada construcción)
+   tools/make_title.py    pantalla de título (logotipo dibujado por código)
+   tools/make_ending.py   escenas del final
+   tools/check_text.py    comprueba que ningún texto se sale de su sitio
+   tools/make_music.py    compilador MML -> PSG (música y efectos)
+   tools/z80asm.py        ensamblador Z80 propio
+   tools/fix_header.py    suma de control de la cabecera
+  src/                    código Z80 (main, lib, sound, hud, play, ents, boss)
+
+  Bancos de ROM: 0-1 código | 2 título | 3 Wong y casa | 4-8 fases 1-5 | 9-10 final
+
+EMULADOR DE PRUEBAS (emu/)
+  gcc -O2 -o smsemu sms.c z80.c
+  smsemu rom.sms --frames N --input guion.txt --shot 100,200 --wav audio.wav [--pal]
+  Avisa de escrituras VRAM fuera del VBlank y mide la CPU.
+  tools/playtest.py lanza partidas guionizadas y monta capturas.
+
+DOCUMENTACIÓN (docs/)
+  HK98_ATLAS_ILUSTRADO.pdf        portada (carátula), historia oficial íntegra, canales,
+                                  Wong, bestiario, zonas con mapas, guardianes y final
+  HK98_MEMORIA_Y_DIRECCION.pdf    autoría y dirección, cronología, diseño técnico,
+                                  verificación y lecciones
+  HK98_INSTRUCCIONES.pdf          manual del jugador
+  Se regeneran con: python3 tools/make_docs.py assets/caratula_v1.jpg docs
+  (antes, capturas con tools/playtest.py en build/doc)

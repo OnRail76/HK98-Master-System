@@ -1,0 +1,21 @@
+; levels.inc - alias de los datos del nivel paginado en el slot 2 (banco 4 + fase - 1)
+lv1_coladdr     equ LV_COLADDR
+blk_tile        equ LV_BLK_TILE
+blk_cls         equ LV_BLK_CLS
+blk_alt         equ LV_BLK_ALT
+blk_aux         equ LV_BLK_AUX
+lv1_spawns      equ LV_SPAWNS
+LV_PALS         equ LV_HDR
+LV_NTILES       equ LV_HDR+48
+LV_CORE_C       equ LV_HDR+52
+LV_CORE_O       equ LV_HDR+56
+LV_CORE_COL     equ LV_HDR+60
+LV_CORE_ROW     equ LV_HDR+61
+LV_NNODES       equ LV_HDR+63
+lv1_relays      equ LV_HDR+64
+lv1_checkpoints equ LV_HDR+72
+LV_NODES        equ LV_HDR+88
+lv1_hints       equ LV_HDR+128
+LV1_W           equ LV_W
+bgtiles         equ LV_TILES
+COMMON_BANK     equ 3
